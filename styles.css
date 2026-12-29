@@ -1,0 +1,131 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #030712;
+  color: #f8fafc;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(124, 58, 237, .28), transparent 34rem),
+    radial-gradient(circle at 85% 80%, rgba(14, 165, 233, .20), transparent 30rem),
+    #030712;
+}
+
+#universe {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.panel {
+  position: fixed;
+  inset-inline-start: 1rem;
+  top: 1rem;
+  width: min(21rem, calc(100vw - 2rem));
+  padding: 1.1rem;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 1.25rem;
+  background: rgba(3, 7, 18, .58);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .45);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.eyebrow {
+  margin: 0 0 .35rem;
+  color: #a5b4fc;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+  direction: ltr;
+  text-align: right;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 3rem);
+  line-height: 1;
+}
+
+.hint {
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+label {
+  display: grid;
+  gap: .45rem;
+  margin-top: 1rem;
+  color: #e2e8f0;
+  font-weight: 650;
+}
+
+label span {
+  display: flex;
+  justify-content: space-between;
+}
+
+output { color: #93c5fd; font-variant-numeric: tabular-nums; }
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #818cf8;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-top: 1.1rem;
+}
+
+button {
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 999px;
+  padding: .65rem .9rem;
+  background: rgba(255, 255, 255, .09);
+  color: inherit;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform .16s ease, background .16s ease;
+}
+
+button:hover { background: rgba(129, 140, 248, .28); transform: translateY(-1px); }
+button:active { transform: translateY(1px); }
+button:focus-visible, input:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+
+.keys, .stats {
+  margin-bottom: 0;
+  color: #94a3b8;
+  font-size: .86rem;
+  line-height: 1.6;
+}
+
+kbd {
+  padding: .08rem .35rem;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-bottom-width: 2px;
+  border-radius: .35rem;
+  background: rgba(255, 255, 255, .08);
+  color: #e2e8f0;
+  font-family: inherit;
+}
+
+@media (max-width: 560px) {
+  .panel { padding: .9rem; }
+  .hint, .keys { display: none; }
+}
